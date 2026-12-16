@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "LAN access",
+    "description": "Create a single-use sign-in QR code in Settings → LAN access so a phone or another computer on the same Wi-Fi can open this computer's DSH Web at a private address. Workspaces, sessions, and live messages are shared with the desktop; local network only, not an internet tunnel."
+  }
+}

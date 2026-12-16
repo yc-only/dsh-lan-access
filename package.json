@@ -1,0 +1,67 @@
+{
+  "name": "@local/dsh-lan-access",
+  "version": "1.0.0",
+  "description": "Local-network gateway for DSH Web with one-time QR sign-in and shared workspaces/sessions.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "author": "dsh-lan-access contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yc-only/dsh-lan-access.git"
+  },
+  "homepage": "https://github.com/yc-only/dsh-lan-access#readme",
+  "bugs": {
+    "url": "https://github.com/yc-only/dsh-lan-access/issues"
+  },
+  "keywords": [
+    "deepseek-harness",
+    "dsh-plugin",
+    "lan",
+    "local-network",
+    "qr-code"
+  ],
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "gateway.js",
+    "pages.js",
+    "qr.js",
+    "client.js",
+    "cordis.patch.yml",
+    "vendor",
+    "locale/*.json",
+    "icon.svg",
+    "README.md",
+    "README.en.md",
+    "SECURITY.md",
+    "CONTRIBUTING.md",
+    "LICENSE",
+    "NOTICE.md"
+  ],
+  "engines": {
+    "dsh": "^0.3.0-rc.3"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-connection",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-ui-renderer",
+        "@deepseek-ai/dsh-client-ui-settings",
+        "@deepseek-ai/dsh-client-ui-settings-general"
+      ]
+    }
+  }
+}

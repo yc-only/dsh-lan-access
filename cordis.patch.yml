@@ -1,0 +1,15 @@
+# LAN access gateway. Edit these values in the DSH profile's cordis.patch.yml
+# (under the row id `lan-access`) if your LAN address or port changes.
+- insert:
+    - id: lan-access
+      name: '@local/dsh-lan-access'
+      config:
+        # 'auto' picks a private IPv4 address on a physical interface.
+        # Set a concrete private IPv4 literal (for example 192.168.1.20) if needed.
+        lanHost: auto
+        # Fixed port for the phone's URL, e.g. http://192.168.1.20:3280/
+        port: 3280
+        # Single-use QR invitation lifetime in milliseconds (10s – 1h).
+        inviteLifetimeMs: 120000
+        # Absolute browser session lifetime in days (1 – 365).
+        sessionMaxAgeDays: 30
